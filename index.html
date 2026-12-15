@@ -207,24 +207,24 @@ footer .brand b{color:#f6f1e6;font-size:1.6rem}
 
 /* efeitos nas fotos + corações de cuidado */
 .hero-photo,.sobre-photo{transform:translateY(var(--py,0px));will-change:transform}
-.hero-photo::before{animation:frameDrift 26s ease-in-out infinite alternate}
+.hero-photo::before{animation:frameDrift 45s ease-in-out infinite alternate}
 @keyframes frameDrift{from{transform:translate(0,0)}to{transform:translate(-2px,2px)}}
 .photo-frame{position:relative;overflow:hidden;border-radius:26px;box-shadow:0 28px 56px rgba(52,58,43,.22),0 8px 20px rgba(138,79,55,.14)}
 .hero-photo .photo-frame{aspect-ratio:4/4.9}
 .sobre-photo .photo-frame{aspect-ratio:4/4.7}
-.photo-zoom{width:100%;height:100%;animation:breathe 20s ease-in-out infinite alternate;will-change:transform}
-.sobre-photo .photo-zoom{animation-duration:23s;animation-delay:-9s}
-@keyframes breathe{from{transform:scale(1.01)}to{transform:scale(1.035)}}
-.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 2.4s ease,filter 2.4s ease}
+.photo-zoom{width:100%;height:100%;animation:breathe 45s ease-in-out infinite alternate;will-change:transform}
+.sobre-photo .photo-zoom{animation-duration:50s;animation-delay:-18s}
+@keyframes breathe{from{transform:scale(1.005)}to{transform:scale(1.02)}}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 3.5s ease,filter 3.5s ease}
 .hero-photo .photo-frame img{object-position:50% 18%}
 .sobre-photo .photo-frame img{object-position:50% 16%}
 .photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(230,184,154,.10),transparent 38%,transparent 72%,rgba(138,79,55,.14));box-shadow:inset 0 0 0 1px rgba(252,249,241,.35),inset 0 -36px 54px rgba(138,79,55,.12)}
-.photo-shine{position:absolute;top:-20%;bottom:-20%;left:-70%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,244,224,.16),transparent);transform:skewX(-16deg);animation:shineSweepSoft 19s ease-in-out infinite}
-.sobre-photo .photo-shine{animation-delay:7s}
-@keyframes shineSweepSoft{0%,74%{left:-70%}95%,100%{left:125%}}
+.photo-shine{position:absolute;top:-20%;bottom:-20%;left:-70%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,244,224,.08),transparent);transform:skewX(-16deg);animation:shineSweepSoft 35s ease-in-out infinite}
+.sobre-photo .photo-shine{animation-delay:14s}
+@keyframes shineSweepSoft{0%,82%{left:-70%}97%,100%{left:125%}}
 @keyframes shineSweep{0%,62%{left:-70%}88%,100%{left:125%}}
 @media (hover:hover) and (pointer:fine){
-  .photo-frame:hover img{transform:scale(1.025);filter:saturate(1.03) brightness(1.01)}
+  .photo-frame:hover img{transform:scale(1.012);filter:saturate(1.02) brightness(1.005)}
 }
 .heart{position:absolute;z-index:3;pointer-events:none;line-height:0;filter:drop-shadow(0 6px 10px rgba(138,79,55,.28));animation:heartFloatSoft 11s ease-in-out infinite}
 .heart svg{display:block;width:100%;height:100%;fill:currentColor;animation:heartPulseSoft 5.6s ease-in-out infinite}
@@ -711,7 +711,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
         var r=el.getBoundingClientRect();
         if(r.bottom<-80||r.top>vh+80)return;
         var offset=((r.top+r.height/2)-vh/2)/vh;
-        var y=Math.max(-4,Math.min(4,-offset*6));
+        var y=Math.max(-2,Math.min(2,-offset*3));
         el.style.setProperty('--py',y.toFixed(1)+'px');
       });
     }
