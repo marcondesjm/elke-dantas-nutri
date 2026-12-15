@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Nutricionista clínica com atendimento online para todo o Brasil, com foco em reeducação alimentar, emagrecimento saudável e acompanhamento de quem usa caneta emagrecedora (GLP-1).">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='33' r='28' fill='%23fcf9f1' stroke='%234a523e' stroke-width='2.4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='26'%3E%3Ctspan fill='%23343a2b'%3EE%3C/tspan%3E%3Ctspan fill='%23a85a3c'%3ED%3C/tspan%3E%3C/text%3E%3Cpath d='M49.5 15.5C49 9.5 53 5 59 4.5c.5 6-3.5 10.5-9.5 11z' fill='%234a523e'/%3E%3Cpath d='M32 51.2c-.5-2.3-4.6-3.9-4.6-6.4 0-1.5 1.1-2.6 2.5-2.6.9 0 1.7.5 2.1 1.2.4-.7 1.2-1.2 2.1-1.2 1.4 0 2.5 1.1 2.5 2.6 0 2.5-4.1 4.1-4.6 6.4z' fill='%23a85a3c'/%3E%3C/svg%3E">
 <title>Nutricionista Online | Elke Dantas · Canetas Emagrecedoras</title>
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,14 +33,17 @@ h1 em,h2 em,h3 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--terra-deep);margin:0 0 22px;display:flex;align-items:center;gap:14px}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--terra);flex:none}
 section{padding:104px 0;scroll-margin-top:76px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:15px 30px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:15px 30px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .35s var(--ease),background-color .35s ease,color .35s ease,box-shadow .35s ease}
 .btn svg{width:21px;height:21px;flex:none}
 .btn-olive{background:var(--olive);color:#f6f1e6;box-shadow:0 12px 26px rgba(52,58,43,.25)}
-.btn-olive:hover{background:var(--olive-deep);transform:translateY(-2px)}
+.btn-olive:hover,.btn-olive:focus-visible{background:var(--terra);transform:translateY(-2px);box-shadow:0 16px 32px rgba(138,79,55,.35)}
+.btn-olive:active{background:var(--terra-deep)}
 .btn-terra{background:var(--terra);color:#fff;box-shadow:0 12px 26px rgba(138,79,55,.3)}
-.btn-terra:hover{background:var(--terra-deep);transform:translateY(-2px)}
+.btn-terra:hover,.btn-terra:focus-visible{background:var(--olive);transform:translateY(-2px);box-shadow:0 16px 32px rgba(52,58,43,.35)}
+.btn-terra:active{background:var(--olive-deep)}
 .btn-cream{background:var(--paper);color:var(--olive-deep)}
-.btn-cream:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.btn-cream:hover,.btn-cream:focus-visible{background:var(--terra);color:#fff;transform:translateY(-2px);box-shadow:0 16px 32px rgba(138,79,55,.4)}
+.btn-cream:active{background:var(--terra-deep);color:#fff}
 .btn:active{transform:scale(.98)}
 
 .reveal{min-width:0}
@@ -56,24 +59,60 @@ section{padding:104px 0;scroll-margin-top:76px}
 /* cabeçalho fino */
 header{position:sticky;top:0;z-index:50;background:rgba(246,241,230,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-height:48px}
-.brand b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.35rem;display:block;line-height:1.05}
-.brand small{font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-height:48px;min-width:0}
+.brand-logo{width:52px;height:52px;flex:none;display:block;transition:transform .45s var(--ease)}
+.brand:hover .brand-logo,.brand:focus-visible .brand-logo{transform:rotate(-3deg) scale(1.045)}
+.brand-text{min-width:0}
+.brand b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.35rem;display:block;line-height:1.05;white-space:nowrap}
+.brand small{display:block;font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;margin-top:3px}
 .links{display:flex;align-items:center;gap:6px}
-.links a{text-decoration:none;font-weight:600;font-size:.97rem;color:var(--muted);padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;transition:color .25s}
-.links a:hover{color:var(--terra-deep)}
-.links a.cta{background:var(--olive);color:#f6f1e6;border-radius:999px;padding:12px 24px;margin-left:14px;transition:background .3s,transform .3s var(--ease)}
-.links a.cta:hover{background:var(--olive-deep);transform:translateY(-1px)}
-.burger{display:none;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--offwhite);cursor:pointer;color:var(--olive-deep);font-family:inherit;font-weight:700;font-size:.95rem}
+.links a{position:relative;text-decoration:none;font-weight:600;font-size:.97rem;color:var(--muted);padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;transition:color .35s ease,transform .35s var(--ease)}
+.links a:not(.cta)::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:var(--terra);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+.links a:not(.cta):hover,.links a:not(.cta):focus-visible{color:var(--terra-deep);transform:translateY(-1px)}
+.links a:not(.cta):hover::after,.links a:not(.cta):focus-visible::after,.links a:not(.cta).active::after{transform:scaleX(1)}
+.links a:not(.cta).active{color:var(--terra-deep)}
+.links a.cta{overflow:hidden;background:var(--olive);color:#f6f1e6;border-radius:999px;padding:12px 24px;margin-left:14px;box-shadow:0 8px 20px rgba(52,58,43,.18);transition:background .35s ease,transform .35s var(--ease),box-shadow .35s ease}
+.links a.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(246,241,230,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
+.links a.cta:hover,.links a.cta:focus-visible{background:var(--terra);transform:translateY(-2px);box-shadow:0 14px 28px rgba(138,79,55,.35)}
+.links a.cta:hover::after,.links a.cta:focus-visible::after{transform:translateX(120%)}
+.links a.cta:active{background:var(--terra-deep);transform:translateY(0) scale(.98)}
+/* logo: folhinha e coração pulsam de leve no hover */
+.logo-leaf,.logo-vein,.logo-heart{transform-box:fill-box;transform-origin:center}
+.brand:hover .logo-heart,.brand:focus-visible .logo-heart{animation:logoHeart .9s ease-in-out infinite alternate}
+.brand:hover .logo-leaf,.brand:hover .logo-vein,.brand:focus-visible .logo-leaf,.brand:focus-visible .logo-vein{animation:logoLeaf 1.4s ease-in-out infinite alternate}
+@keyframes logoHeart{from{transform:scale(1)}to{transform:scale(1.18)}}
+@keyframes logoLeaf{from{transform:rotate(0deg)}to{transform:rotate(-7deg) scale(1.06)}}
+.burger{display:none;flex:none;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--offwhite);cursor:pointer;color:var(--olive-deep);font-family:inherit;font-weight:700;font-size:.95rem;transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .35s var(--ease)}
+.burger:hover,.burger:focus-visible{background:var(--terra);border-color:var(--terra);color:#fff;transform:translateY(-1px)}
+.burger:hover .burger-lines span,.burger:focus-visible .burger-lines span{background:#fff}
+.burger:active{background:var(--terra-deep);border-color:var(--terra-deep);color:#fff;transform:scale(.97)}
+.burger:active .burger-lines span{background:#fff}
 .burger-lines{display:grid;gap:5px;width:20px}
 .burger-lines span{display:block;height:2px;border-radius:2px;background:var(--olive-deep);transition:transform .35s var(--ease),opacity .25s}
 header.open .burger-lines span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 header.open .burger-lines span:nth-child(2){opacity:0}
 header.open .burger-lines span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .mobile-menu{display:none;flex-direction:column;padding:6px 0 20px}
-.mobile-menu a{text-decoration:none;font-weight:600;padding:14px 4px;border-bottom:1px solid var(--line);min-height:50px;display:flex;align-items:center}
-.mobile-menu a.cta{justify-content:center;background:var(--olive);color:#f6f1e6;border-bottom:0;border-radius:999px;margin-top:16px;padding:15px 20px}
-header.open .mobile-menu{display:flex}
+.mobile-menu a{position:relative;text-decoration:none;font-weight:600;padding:14px 4px;border-bottom:1px solid var(--line);min-height:50px;display:flex;align-items:center;transition:color .3s ease,transform .3s var(--ease),background .3s ease}
+.mobile-menu a:not(.cta)::after{content:"";position:absolute;left:4px;bottom:8px;width:34px;height:2px;border-radius:2px;background:var(--terra);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+.mobile-menu a:not(.cta).active{color:var(--terra-deep)}
+.mobile-menu a:not(.cta).active::after{transform:scaleX(1)}
+.mobile-menu a:active{color:var(--terra-deep);transform:translateX(5px)}
+.mobile-menu a.cta{justify-content:center;background:var(--olive);color:#f6f1e6;border-bottom:0;border-radius:999px;margin-top:16px;padding:15px 20px;box-shadow:0 10px 24px rgba(52,58,43,.22)}
+.mobile-menu a.cta:hover,.mobile-menu a.cta:focus-visible{color:#fff;background:var(--terra);box-shadow:0 14px 28px rgba(138,79,55,.35)}
+.mobile-menu a.cta:active{color:#fff;background:var(--terra-deep);transform:scale(.98)}
+header.open .mobile-menu{display:flex;animation:menuOpen .4s var(--ease)}
+@keyframes menuOpen{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes menuItemIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+header.open .mobile-menu a{animation:menuItemIn .45s var(--ease) backwards}
+header.open .mobile-menu a:nth-child(1){animation-delay:.05s}
+header.open .mobile-menu a:nth-child(2){animation-delay:.11s}
+header.open .mobile-menu a:nth-child(3){animation-delay:.17s}
+header.open .mobile-menu a:nth-child(4){animation-delay:.23s}
+header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
+@media (prefers-reduced-motion:reduce){
+  .brand:hover .logo-heart,.brand:hover .logo-leaf,.brand:hover .logo-vein,header.open .mobile-menu,header.open .mobile-menu a{animation:none!important}
+}
 
 /* capa */
 .hero{padding:84px 0 96px}
@@ -179,15 +218,18 @@ details .ans{padding:0 4px 26px;color:var(--muted);max-width:62ch}
 .panel h2 em{color:var(--peach)}
 .panel .sub{color:#cfd2bd;margin:22px auto 42px;max-width:48ch;font-size:1.08rem}
 .contact-row{display:flex;justify-content:center;flex-wrap:wrap;margin:0 auto 44px;width:fit-content;max-width:100%;border:1px solid rgba(246,241,230,.3)}
-.contact-row a{text-decoration:none;text-align:left;padding:20px 32px;min-width:230px;transition:background .3s}
+.contact-row a{text-decoration:none;text-align:left;padding:20px 32px;min-width:230px;transition:background-color .35s ease}
 .contact-row a+a{border-left:1px solid rgba(246,241,230,.3)}
-.contact-row a:hover{background:rgba(246,241,230,.08)}
+.contact-row a:hover,.contact-row a:focus-visible{background:rgba(168,90,60,.45)}
+.contact-row a:active{background:rgba(138,79,55,.6)}
 .contact-row small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-bottom:6px}
 .contact-row b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.22rem;color:#fff;overflow-wrap:anywhere}
 
 /* rodapé */
 footer{background:var(--olive-deep);color:#b9bda6;padding:72px 0 calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.95rem}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:48px}
+footer .brand{gap:15px}
+footer .brand-logo{width:58px;height:58px}
 footer .brand b{color:#f6f1e6;font-size:1.6rem}
 .foot-brand p{margin:20px 0 0;max-width:38ch;line-height:1.65}
 .foot-col h4{margin:6px 0 20px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--peach)}
@@ -200,8 +242,9 @@ footer .brand b{color:#f6f1e6;font-size:1.6rem}
 .foot-bottom a:hover,.foot-bottom a:focus-visible{color:#f6f1e6;text-decoration:underline;text-underline-offset:3px}
 
 /* whatsapp flutuante */
-.float-wa{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:60px;height:60px;border-radius:50%;background:#1f9d57;display:grid;place-items:center;box-shadow:0 14px 32px rgba(23,122,68,.45);transition:transform .3s var(--ease)}
-.float-wa:hover{transform:scale(1.07)}
+.float-wa{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:60px;height:60px;border-radius:50%;background:#1f9d57;display:grid;place-items:center;box-shadow:0 14px 32px rgba(23,122,68,.45);transition:transform .35s var(--ease),background-color .35s ease,box-shadow .35s ease}
+.float-wa:hover,.float-wa:focus-visible{background:#128c4a;transform:scale(1.07) translateY(-2px);box-shadow:0 18px 38px rgba(18,140,74,.5)}
+.float-wa:active{background:#0f7a3f;transform:scale(.96)}
 .float-wa svg{width:30px;height:30px;color:#fff}
 
 
@@ -340,6 +383,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   section{padding:72px 0}
   .links{display:none}
   .burger{display:inline-flex}
+  .brand-logo{width:48px;height:48px}
   .hero{padding:52px 0 72px}
   .hero-grid{grid-template-columns:1fr;gap:52px}
   .hero-photo{justify-self:center;width:min(420px,calc(100% - 28px))}
@@ -356,8 +400,12 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
 }
 @media (max-width:620px){
   .wrap{width:calc(100% - 40px)}
+  .nav{gap:12px;min-height:68px}
+  .brand{gap:10px}
+  .brand-logo{width:42px;height:42px}
   .brand small{display:none}
-  .brand b{font-size:1.22rem}
+  .brand b{font-size:1.18rem}
+  .burger{padding:9px 15px}
   .hero h1{font-size:2.75rem}
   .checks{grid-template-columns:1fr;gap:16px}
   .checks li{border-right:0;padding-right:0;margin-right:0}
@@ -374,13 +422,23 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   .panel .btn{width:auto;max-width:100%}
   .foot-grid{grid-template-columns:1fr;gap:36px}
 }
+@media (max-width:400px){
+  .nav{gap:10px}
+  .brand{gap:9px}
+  .brand-logo{width:38px;height:38px}
+  .brand b{font-size:1.08rem}
+  .burger{padding:8px 13px;font-size:.9rem;gap:8px}
+  footer .brand-logo{width:48px;height:48px}
+  footer .brand b{font-size:1.4rem}
+}
 </style>
 </head>
 <body>
 <header id="topo">
   <div class="wrap nav">
     <a class="brand" href="#topo" aria-label="Elke Dantas Nutricionista — início">
-      <span><b>Elke Dantas</b><small>Nutrição clínica · CRN-5 26887/P</small></span>
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="33" r="28" fill="#fcf9f1" stroke="#4a523e" stroke-width="1.7"/><circle cx="32" cy="33" r="24.2" fill="none" stroke="#e6b89a" stroke-width=".9" opacity=".85"/><text x="32.5" y="39.5" text-anchor="middle" font-family="'Young Serif',Georgia,serif" font-size="25" letter-spacing="1"><tspan fill="#343a2b">E</tspan><tspan fill="#a85a3c">D</tspan></text><path class="logo-heart" d="M32 51.2c-.5-2.3-4.6-3.9-4.6-6.4 0-1.5 1.1-2.6 2.5-2.6.9 0 1.7.5 2.1 1.2.4-.7 1.2-1.2 2.1-1.2 1.4 0 2.5 1.1 2.5 2.6 0 2.5-4.1 4.1-4.6 6.4z" fill="#a85a3c"/><path class="logo-leaf" d="M49.5 15.5C49 9.5 53 5 59 4.5c.5 6-3.5 10.5-9.5 11z" fill="#4a523e"/><path class="logo-vein" d="M50.2 14.8C52.5 11.5 55.2 8.4 58.2 5.6" fill="none" stroke="#f6f1e6" stroke-width="1" stroke-linecap="round"/></svg>
+      <span class="brand-text"><b>Elke Dantas</b><small>Nutrição clínica · CRN-5 26887/P</small></span>
     </a>
     <nav class="links" aria-label="Navegação principal">
       <a href="#especialidades">Especialidades</a>
@@ -605,7 +663,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#topo" aria-label="Elke Dantas Nutricionista — voltar ao início"><span><b>Elke Dantas</b></span></a>
+        <a class="brand" href="#topo" aria-label="Elke Dantas Nutricionista — voltar ao início"><svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="33" r="28" fill="#fcf9f1" stroke="#e6b89a" stroke-width="1.7"/><circle cx="32" cy="33" r="24.2" fill="none" stroke="#e6b89a" stroke-width=".9" opacity=".7"/><text x="32.5" y="39.5" text-anchor="middle" font-family="'Young Serif',Georgia,serif" font-size="25" letter-spacing="1"><tspan fill="#343a2b">E</tspan><tspan fill="#a85a3c">D</tspan></text><path class="logo-heart" d="M32 51.2c-.5-2.3-4.6-3.9-4.6-6.4 0-1.5 1.1-2.6 2.5-2.6.9 0 1.7.5 2.1 1.2.4-.7 1.2-1.2 2.1-1.2 1.4 0 2.5 1.1 2.5 2.6 0 2.5-4.1 4.1-4.6 6.4z" fill="#a85a3c"/><path class="logo-leaf" d="M49.5 15.5C49 9.5 53 5 59 4.5c.5 6-3.5 10.5-9.5 11z" fill="#4a523e"/><path class="logo-vein" d="M50.2 14.8C52.5 11.5 55.2 8.4 58.2 5.6" fill="none" stroke="#f6f1e6" stroke-width="1" stroke-linecap="round"/></svg><span class="brand-text"><b>Elke Dantas</b></span></a>
         <p>Nutricionista clínica · CRN-5 26887/P. Atendimento 100% online, para todo o Brasil. Reeducação alimentar, emagrecimento saudável e suporte para GLP-1.</p>
       </div>
       <nav class="foot-col" aria-label="Links do site">
@@ -690,6 +748,26 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   });
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&header.classList.contains('open')){closeMenu();burger.focus();}
+  });
+  /* menu: sublinhado fica na seção atual */
+  var navLinks=Array.prototype.slice.call(header.querySelectorAll('.links a:not(.cta),.mobile-menu a:not(.cta)'));
+  function setActive(id){
+    navLinks.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      a.classList.toggle('active',on);
+      if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+    });
+  }
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting)setActive(en.target.id);});
+    },{rootMargin:'-38% 0px -55% 0px'});
+    ['especialidades','glp-1','sobre','duvidas'].forEach(function(id){
+      var s=document.getElementById(id);if(s)spy.observe(s);
+    });
+  }
+  navLinks.forEach(function(a){
+    a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));});
   });
   var form=document.getElementById('lead-form');
   form.addEventListener('submit',function(e){
