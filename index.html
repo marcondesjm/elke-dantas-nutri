@@ -929,6 +929,37 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     if(window.history&&window.history.replaceState)window.history.replaceState(null,'',window.location.pathname+window.location.search);
   });
 
+  /* elementos de saúde: movimento dirigido por JS, roda mesmo com
+     as animações do Windows desligadas */
+  var movers=[];
+  document.querySelectorAll('.h-icon,.heart').forEach(function(el,i){
+    el.style.animation='none';
+    var svg=el.querySelector('svg'); if(svg)svg.style.animation='none';
+    var pulse=el.classList.contains('hi-heart')||el.classList.contains('hi-cross');
+    movers.push({el:el,phase:i*1.37,pulse:pulse});
+  });
+  document.querySelectorAll('.cell-icon svg').forEach(function(el,i){
+    el.style.animation='none';
+    movers.push({el:el,phase:i*0.91,pulse:false,small:true});
+  });
+  var ecg=document.querySelector('.pulse-run');
+  function moveIcons(t){
+    var time=t/1000;
+    movers.forEach(function(m){
+      var w=Math.sin(time*1.75+m.phase);
+      if(m.pulse){
+        var sc=1+Math.max(0,Math.sin(time*3.4+m.phase))*0.18;
+        m.el.style.transform='translate3d(0,'+(w*6).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+      }else{
+        var amp=m.small?4:10;
+        m.el.style.transform='translate3d(0,'+(w*amp).toFixed(1)+'px,0) rotate('+(w*6).toFixed(1)+'deg)';
+      }
+    });
+    if(ecg)ecg.style.strokeDashoffset=String(340-((time*150)%680));
+    window.requestAnimationFrame(moveIcons);
+  }
+  window.requestAnimationFrame(moveIcons);
+
   if(!reduced){
     var pxEls=Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
     var ticking=false;
