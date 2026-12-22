@@ -284,6 +284,14 @@ header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
   .scroll-pill.hidden{opacity:0;visibility:hidden;pointer-events:none}
 }
 
+
+/* aviso flutuante também no desktop, no lugar da seta do fim da capa */
+.scroll-cue-wrap{display:none}
+.scroll-pill{display:inline-flex;align-items:center;gap:9px;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--olive-deep);color:#f6f1e6;text-decoration:none;font-weight:700;font-size:.95rem;padding:14px 22px;border-radius:999px;box-shadow:0 18px 36px rgba(52,58,43,.35);transition:opacity .45s ease,visibility .45s ease;white-space:nowrap}
+.scroll-pill svg{width:18px;height:18px;will-change:transform}
+.scroll-pill.hidden{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:980px){.scroll-pill{bottom:20px;transform:translateX(calc(-50% - 32px));font-size:.92rem;padding:13px 20px}}
+
 /* faixa */
 .strip{background:var(--olive);color:#f0ead9;overflow:hidden;padding:16px 0}
 .strip-track{display:flex;width:max-content;animation:slide 90s linear infinite;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.35rem;white-space:nowrap}
