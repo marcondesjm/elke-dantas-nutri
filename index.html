@@ -152,6 +152,29 @@ header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
 @media (max-width:980px){.organ-card{flex-basis:calc(33.333% - 12px)}}
 @media (max-width:620px){.organism{padding-top:64px}.organ-grid{gap:14px}.organ-card{flex-basis:calc(50% - 7px);padding:22px 14px 18px}.organ-card:last-child{flex-basis:100%}}
 
+
+/* emagrecimento sustentável: efeito sanfona x mudança para a vida toda */
+.sustain{padding:84px 0 0}
+.sustain-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.sustain .lead{margin-top:22px}
+.sustain .forever{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.25;color:var(--terra-deep);margin:26px 0 0}
+.chart-card{background:var(--offwhite);border:1px solid var(--line);border-radius:24px;padding:28px 28px 22px;box-shadow:0 24px 48px rgba(52,58,43,.12)}
+.chart-card h3{font-size:1.15rem;margin-bottom:16px}
+.chart-card svg{display:block;width:100%;height:auto}
+.chart-grid{stroke:var(--line);stroke-width:1;opacity:.65}
+.chart-line{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.chart-sanfona{stroke:var(--terra);stroke-dasharray:7 7}
+.chart-sustain{stroke:var(--olive)}
+.chart-dot-sanfona{fill:var(--terra)}
+.chart-dot-sustain{fill:var(--olive)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:.92rem;font-weight:700}
+.chart-legend span{display:inline-flex;align-items:center;gap:8px}
+.chart-legend i{display:block;width:26px;height:4px;border-radius:99px}
+.legend-sanfona{color:var(--terra-deep)}.legend-sanfona i{background:repeating-linear-gradient(90deg,var(--terra) 0 7px,transparent 7px 13px)}
+.legend-sustain{color:var(--olive)}.legend-sustain i{background:var(--olive)}
+@media (max-width:980px){.sustain-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:620px){.sustain{padding-top:64px}.chart-card{padding:22px 18px 18px}}
+
 /* faixa */
 .strip{background:var(--olive);color:#f0ead9;overflow:hidden;padding:16px 0}
 .strip-track{display:flex;width:max-content;animation:slide 90s linear infinite;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.35rem;white-space:nowrap}
@@ -607,6 +630,34 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     </div>
   </section>
 
+
+  <!-- EMAGRECIMENTO SUSTENTÁVEL -->
+  <section class="sustain" aria-label="Emagrecimento sustentável">
+    <div class="wrap sustain-grid">
+      <div class="reveal">
+        <p class="eyebrow">Emagrecimento sustentável</p>
+        <h2>Sem efeito sanfona. <em>Para a vida toda.</em></h2>
+        <p class="lead">Se você já tentou dieta, emagreceu e voltou ao peso de antes, o famoso efeito sanfona, o problema não é falta de força de vontade.</p>
+        <p class="lead" style="margin-top:16px">Aqui eu te ensino a comer de verdade, olhando o alimento não só pelo prazer, mas pelo poder nutricional que ele oferece ao seu organismo.</p>
+        <p class="forever">Uma mudança que não é por um tempo. É para a vida toda.</p>
+      </div>
+      <div class="chart-card reveal" role="img" aria-label="Gráfico comparando o efeito sanfona, com o peso subindo e descendo, com o emagrecimento sustentável, com o peso descendo de forma contínua">
+        <h3>O peso ao longo do tempo</h3>
+        <svg viewBox="0 0 320 190" aria-hidden="true">
+          <path class="chart-grid" d="M10 45h300M10 85h300M10 125h300M10 160h300"/>
+          <path class="chart-line chart-sanfona" d="M10 45 L55 105 L95 50 L140 110 L185 55 L230 112 L275 60 L310 105"/>
+          <path class="chart-line chart-sustain" d="M10 45 C80 55 130 85 190 115 C240 138 285 146 310 150"/>
+          <circle class="chart-dot-sanfona" cx="310" cy="105" r="5"/>
+          <circle class="chart-dot-sustain" cx="310" cy="150" r="5.5"/>
+        </svg>
+        <div class="chart-legend" aria-hidden="true">
+          <span class="legend-sanfona"><i></i>Efeito sanfona</span>
+          <span class="legend-sustain"><i></i>Emagrecimento sustentável</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="especialidades">
     <div class="wrap">
       <div class="areas-head reveal">
@@ -980,6 +1031,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     movers.push({el:el,phase:i*0.91,pulse:false,small:true});
   });
   var ecg=document.querySelector('.pulse-run');
+  var chartLine=document.querySelector('.chart-sustain');
   function moveIcons(t){
     var time=t/1000;
     movers.forEach(function(m){
@@ -993,6 +1045,11 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
       }
     });
     if(ecg)ecg.style.strokeDashoffset=String(340-((time*150)%680));
+    if(chartLine){
+      var cp=(time%6)/6;
+      chartLine.style.strokeDasharray='420';
+      chartLine.style.strokeDashoffset=String(420*(1-Math.min(1,cp*1.25)));
+    }
     window.requestAnimationFrame(moveIcons);
   }
   window.requestAnimationFrame(moveIcons);
