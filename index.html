@@ -248,6 +248,15 @@ header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
   .plans-dot.active i{background:var(--terra);transform:scale(1.35)}
 }
 
+
+@media (max-width:620px){
+  .spec-controls{gap:8px}
+  .spec-arrow{width:44px;height:44px;font-size:1.05rem}
+  .spec-nums{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px;justify-content:flex-start}
+  .spec-nums::-webkit-scrollbar{display:none}
+  .spec-num{min-width:38px;min-height:40px;padding:6px 7px;font-size:.95rem;flex:none}
+}
+
 /* faixa */
 .strip{background:var(--olive);color:#f0ead9;overflow:hidden;padding:16px 0}
 .strip-track{display:flex;width:max-content;animation:slide 90s linear infinite;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.35rem;white-space:nowrap}
