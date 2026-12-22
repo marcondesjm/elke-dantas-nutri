@@ -386,9 +386,10 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   .brand-logo{width:48px;height:48px}
   .hero{padding:52px 0 72px}
   .hero-grid{grid-template-columns:1fr;gap:52px}
-  .hero-photo{justify-self:center;width:min(420px,calc(100% - 28px))}
+  .hero-photo{justify-self:center;width:min(420px,calc(100% - 28px));margin-bottom:38px}
   .hero-photo::before{inset:16px -16px -16px 16px}
-  .hero-badge{left:-8px;bottom:22px}
+  .hero-badge{left:16px;right:16px;bottom:-32px;padding:14px 20px;text-align:center}
+  .hero-badge span{font-size:.62rem}
   .grid{grid-template-columns:1fr 1fr}
   .cell{min-height:0}
   .dark-grid,.sobre-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
@@ -407,8 +408,10 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   .brand b{font-size:1.18rem}
   .burger{padding:9px 15px}
   .hero h1{font-size:2.75rem}
-  .checks{grid-template-columns:1fr;gap:16px}
-  .checks li{border-right:0;padding-right:0;margin-right:0}
+  .checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;padding-top:22px}
+  .checks li{border-right:1px solid var(--line);padding-right:10px;margin-right:10px;font-size:clamp(.68rem,3.2vw,.8rem);line-height:1.4;overflow-wrap:break-word}
+  .checks li:last-child{border-right:0;padding-right:0;margin-right:0}
+  .checks b{font-size:clamp(.74rem,3.4vw,.86rem);margin-top:3px}
   .grid{grid-template-columns:1fr}
   .cell{padding:32px 28px 36px}
   .comp-row>div{padding:18px 16px;font-size:.94rem}
