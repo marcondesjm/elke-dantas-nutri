@@ -344,7 +344,9 @@ footer .brand b{color:#f6f1e6;font-size:1.6rem}
 .panel .hi-heart{width:46px;height:46px;left:5%;top:12%;color:var(--peach);opacity:.55;animation:healthPulse 3s ease-in-out infinite}
 .panel .hi-capsule{width:48px;height:48px;right:5%;top:12%;color:var(--peach);opacity:.5;animation-delay:-2s}
 .pulse-line{display:block;width:min(250px,72%);height:34px;margin-top:20px;color:var(--terra)}
-.pulse-line path{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:110 230;animation:ecgDraw 3.2s linear infinite}
+.pulse-line path{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.pulse-line .pulse-base{opacity:.18}
+.pulse-line .pulse-run{stroke-dasharray:110 230;animation:ecgDraw 3.2s linear infinite}
 @keyframes ecgDraw{from{stroke-dashoffset:340}to{stroke-dashoffset:-340}}
 .cell .cell-icon{width:31px;height:31px;top:22px;right:22px;opacity:.58}
 .cell .cell-icon svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;animation:healthFloat 5.6s ease-in-out infinite alternate}
@@ -355,13 +357,13 @@ footer .brand b{color:#f6f1e6;font-size:1.6rem}
   .hero-photo .hi-heart{width:36px;height:36px;right:-6px}
   .sobre-photo .hi-clip{width:38px;height:38px;left:-8px}
   .glp-intro .hi-syringe{width:44px;height:44px;right:0}
-  .glp-intro .hi-pills{display:none}
+  .glp-intro .hi-pills{width:38px;height:38px;right:0;top:72px}
   .panel .hi-heart{width:36px;height:36px}
   .panel .hi-capsule{width:38px;height:38px}
 }
 @media (prefers-reduced-motion:reduce){
   .h-icon,.pulse-line path,.cell .cell-icon svg{animation:none!important}
-  .pulse-line path{stroke-dashoffset:0}
+  .pulse-line .pulse-run{stroke-dasharray:none;opacity:.85}
 }
 
 /* movimentos: cards de especialidades */
@@ -565,7 +567,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
       <div class="areas-head reveal">
         <p class="eyebrow">01 · Especialidades</p>
         <h2>Cuidado clínico <em>para o seu momento</em>.</h2>
-        <svg class="pulse-line" viewBox="0 0 250 34" aria-hidden="true"><path d="M2 17h58l12-11 16 22 13-17 8 6h52l12-11 16 22 13-17 8 6h38"/></svg>
+        <svg class="pulse-line" viewBox="0 0 250 34" aria-hidden="true"><path class="pulse-base" d="M2 17h58l12-11 16 22 13-17 8 6h52l12-11 16 22 13-17 8 6h38"/><path class="pulse-run" d="M2 17h58l12-11 16 22 13-17 8 6h52l12-11 16 22 13-17 8 6h38"/></svg>
       </div>
       <div class="grid">
         <div class="cell">
