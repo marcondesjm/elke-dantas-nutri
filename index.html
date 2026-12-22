@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Nutricionista clínica com atendimento online para todo o Brasil: emagrecimento, sobrepeso e obesidade, ganho de massa muscular, compulsão alimentar, resistência à insulina, SOMP, climatério, menopausa, canetas de GLP-1 e reeducação alimentar.">
+<meta name="description" content="Nutricionista clínica com atendimento presencial em Aracaju (Lótus Saúde Integral, Jardins) e online para todo o Brasil: emagrecimento, sobrepeso e obesidade, ganho de massa muscular, compulsão alimentar, resistência à insulina, SOMP, climatério, menopausa, canetas de GLP-1 e reeducação alimentar.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='33' r='28' fill='%23fcf9f1' stroke='%234a523e' stroke-width='2.4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='26'%3E%3Ctspan fill='%23343a2b'%3EE%3C/tspan%3E%3Ctspan fill='%23a85a3c'%3ED%3C/tspan%3E%3C/text%3E%3Cpath d='M49.5 15.5C49 9.5 53 5 59 4.5c.5 6-3.5 10.5-9.5 11z' fill='%234a523e'/%3E%3Cpath d='M32 51.2c-.5-2.3-4.6-3.9-4.6-6.4 0-1.5 1.1-2.6 2.5-2.6.9 0 1.7.5 2.1 1.2.4-.7 1.2-1.2 2.1-1.2 1.4 0 2.5 1.1 2.5 2.6 0 2.5-4.1 4.1-4.6 6.4z' fill='%23a85a3c'/%3E%3C/svg%3E">
-<title>Nutricionista Online | Elke Dantas · Canetas Emagrecedoras</title>
+<title>Nutricionista em Aracaju e Online | Elke Dantas · Canetas Emagrecedoras</title>
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,6 +190,16 @@ a.cell:hover .go svg{transform:translateX(5px)}
 .sobre-photo .tag{position:absolute;right:-14px;bottom:34px;background:var(--terra);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:11px 22px;border-radius:999px;box-shadow:0 14px 30px rgba(138,79,55,.35)}
 .sobre p{color:var(--muted);font-size:1.07rem;max-width:56ch}
 .sobre .crn{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* 03 local de atendimento */
+.local-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.local p.lead{color:var(--muted);font-size:1.07rem;max-width:48ch;margin:26px 0 34px}
+.local-card{background:var(--offwhite);border:1px solid var(--line);border-radius:26px;padding:38px 40px;box-shadow:0 24px 48px rgba(52,58,43,.14)}
+.local-card .clinic{font-family:"Young Serif",Georgia,serif;font-size:1.65rem;line-height:1.15;color:var(--ink);margin:0 0 6px}
+.local-card .clinic em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;color:var(--terra)}
+.local-card address{font-style:normal;color:var(--muted);font-size:1.02rem;line-height:1.7;margin:14px 0 28px}
+.local-card address b{color:var(--ink)}
+.local-actions{display:flex;flex-wrap:wrap;gap:14px}
 
 /* faq */
 .faq{border-top:1px solid var(--line)}
@@ -392,7 +402,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   .hero-badge span{font-size:.62rem}
   .grid{grid-template-columns:1fr 1fr}
   .cell{min-height:0}
-  .dark-grid,.sobre-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
+  .dark-grid,.sobre-grid,.faq-grid,.local-grid{grid-template-columns:1fr;gap:48px}
   .lead-fields{grid-template-columns:1fr 1fr}
   .sobre-photo{justify-self:center}
   .sobre-photo .tag{right:12px}
@@ -417,6 +427,8 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   .comp-row>div{padding:18px 16px;font-size:.94rem}
   .comp-head-row>div{padding:14px 16px}
   .lead-form{padding:32px 24px;margin-top:52px}
+  .local-card{padding:30px 26px}
+  .local-actions .btn{width:auto;flex:1 1 160px}
   .lead-fields{grid-template-columns:1fr}
   .contact-row{flex-direction:column;width:100%}
   .contact-row a{min-width:0}
@@ -447,6 +459,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
       <a href="#especialidades">Especialidades</a>
       <a href="#glp-1">GLP-1</a>
       <a href="#sobre">Sobre</a>
+      <a href="#local">Local</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="cta" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke!%20Vi%20seu%20perfil%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Agendar consulta&nbsp;→</a>
     </nav>
@@ -459,6 +472,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     <a href="#especialidades">Especialidades</a>
     <a href="#glp-1">GLP-1</a>
     <a href="#sobre">Sobre</a>
+    <a href="#local">Local</a>
     <a href="#duvidas">Dúvidas</a>
     <a class="cta" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke!%20Vi%20seu%20perfil%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Agendar consulta&nbsp;→</a>
   </nav>
@@ -469,15 +483,15 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="reveal">
-        <p class="eyebrow">Nutrição clínica · 100% online</p>
-        <h1>Nutricionista online para emagrecer <em>com saúde</em>.</h1>
+        <p class="eyebrow">Nutrição clínica · Presencial em Aracaju e online</p>
+        <h1>Nutricionista em Aracaju e online para emagrecer <em>com saúde</em>.</h1>
         <p class="sub">Acompanhamento individual, inclusive para quem usa caneta emagrecedora (GLP-1). Sem dieta restritiva.</p>
         <a class="btn btn-olive" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke!%20Vi%20seu%20perfil%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24zm4.52-6.17c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
           Falar no WhatsApp
         </a>
         <ul class="checks">
-          <li>Atendimento online<b>em todo o Brasil</b></li>
+          <li>Presencial em Aracaju<b>e online no Brasil</b></li>
           <li>Plano alimentar<b>100% individual</b></li>
           <li>Acompanhamento<b>contínuo, com ajustes</b></li>
         </ul>
@@ -492,8 +506,8 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
 
   <div class="strip" aria-hidden="true">
     <div class="strip-track">
-      <span>Atendimento online <i>·</i> Emagrecimento <i>·</i> Sobrepeso e obesidade <i>·</i> Ganho de massa muscular <i>·</i> Compulsão alimentar <i>·</i> Resistência à insulina <i>·</i> SOMP <i>·</i> Climatério <i>·</i> Menopausa <i>·</i> Canetas de GLP-1 <i>·</i> Reeducação alimentar <i>·</i></span>
-      <span>Atendimento online <i>·</i> Emagrecimento <i>·</i> Sobrepeso e obesidade <i>·</i> Ganho de massa muscular <i>·</i> Compulsão alimentar <i>·</i> Resistência à insulina <i>·</i> SOMP <i>·</i> Climatério <i>·</i> Menopausa <i>·</i> Canetas de GLP-1 <i>·</i> Reeducação alimentar <i>·</i></span>
+      <span>Presencial em Aracaju <i>·</i> Online <i>·</i> Emagrecimento <i>·</i> Sobrepeso e obesidade <i>·</i> Ganho de massa muscular <i>·</i> Compulsão alimentar <i>·</i> Resistência à insulina <i>·</i> SOMP <i>·</i> Climatério <i>·</i> Menopausa <i>·</i> Canetas de GLP-1 <i>·</i> Reeducação alimentar <i>·</i></span>
+      <span>Presencial em Aracaju <i>·</i> Online <i>·</i> Emagrecimento <i>·</i> Sobrepeso e obesidade <i>·</i> Ganho de massa muscular <i>·</i> Compulsão alimentar <i>·</i> Resistência à insulina <i>·</i> SOMP <i>·</i> Climatério <i>·</i> Menopausa <i>·</i> Canetas de GLP-1 <i>·</i> Reeducação alimentar <i>·</i></span>
     </div>
   </div>
 
@@ -626,8 +640,33 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
       <div class="sobre reveal">
         <p class="eyebrow">02 · Sobre a Elke</p>
         <h2>Escuta de verdade, plano que cabe na <em>sua rotina</em>.</h2>
-        <p style="margin-top:26px">Sou a Elke, nutricionista clínica. Atendo online em todo o Brasil. Escuto sua história, olho seus exames e monto um plano para a sua vida real.</p>
+        <p style="margin-top:26px">Sou a Elke, nutricionista clínica. Atendo presencial em Aracaju e online em todo o Brasil. Escuto sua história, olho seus exames e monto um plano para a sua vida real.</p>
         <span class="crn">CRN-5 · 26887/P</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 LOCAL DE ATENDIMENTO -->
+  <section id="local" class="local">
+    <div class="wrap local-grid">
+      <div class="reveal">
+        <p class="eyebrow">03 · Local de atendimento</p>
+        <h2>Presencial em <em>Aracaju</em>, online onde você estiver.</h2>
+        <p class="lead">Você escolhe: consulta presencial na clínica, no bairro Jardins, ou online pelo Google Meet, de qualquer lugar do Brasil.</p>
+        <a class="btn btn-olive" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke!%20Gostaria%20de%20agendar%20uma%20consulta%20presencial%20na%20L%C3%B3tus%20Sa%C3%BAde%20Integral.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Agendar pelo WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="local-card reveal">
+        <p class="clinic">Lótus <em>Saúde Integral</em></p>
+        <p class="eyebrow" style="margin:0">Jardim Europa Medical Center</p>
+        <address>
+          <b>Av. Hélio de Souza Leão, 383</b><br>
+          Bairro Jardins · Aracaju - SE<br>
+          CEP 49026-209
+        </address>
+        <div class="local-actions">
+          <a class="btn btn-terra" href="https://www.google.com/maps/search/?api=1&query=L%C3%B3tus+Sa%C3%BAde+Integral+Av.+H%C3%A9lio+de+Souza+Le%C3%A3o+383+Jardins+Aracaju+SE" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn-olive" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke!%20Gostaria%20de%20agendar%20uma%20consulta.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Agendar consulta</a>
+        </div>
       </div>
     </div>
   </section>
@@ -642,8 +681,8 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
       </div>
       <div class="reveal">
         <details open>
-          <summary>Como é a consulta online?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="ans">Pelo Google Meet, no horário combinado. O link chega no WhatsApp.</div>
+          <summary>Como é a consulta, presencial ou online?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="ans">Presencial na Lótus Saúde Integral, no Jardim Europa Medical Center (Jardins, Aracaju), ou online pelo Google Meet, no horário combinado. O link da consulta online chega no WhatsApp.</div>
         </details>
         <details>
           <summary>Atende quem usa caneta emagrecedora (GLP-1)?<span class="plus" aria-hidden="true">+</span></summary>
@@ -691,13 +730,14 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="#topo" aria-label="Elke Dantas Nutricionista — voltar ao início"><svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="33" r="28" fill="#fcf9f1" stroke="#e6b89a" stroke-width="1.7"/><circle cx="32" cy="33" r="24.2" fill="none" stroke="#e6b89a" stroke-width=".9" opacity=".7"/><text x="32.5" y="39.5" text-anchor="middle" font-family="'Young Serif',Georgia,serif" font-size="25" letter-spacing="1"><tspan fill="#343a2b">E</tspan><tspan fill="#a85a3c">D</tspan></text><path class="logo-heart" d="M32 51.2c-.5-2.3-4.6-3.9-4.6-6.4 0-1.5 1.1-2.6 2.5-2.6.9 0 1.7.5 2.1 1.2.4-.7 1.2-1.2 2.1-1.2 1.4 0 2.5 1.1 2.5 2.6 0 2.5-4.1 4.1-4.6 6.4z" fill="#a85a3c"/><path class="logo-leaf" d="M49.5 15.5C49 9.5 53 5 59 4.5c.5 6-3.5 10.5-9.5 11z" fill="#4a523e"/><path class="logo-vein" d="M50.2 14.8C52.5 11.5 55.2 8.4 58.2 5.6" fill="none" stroke="#f6f1e6" stroke-width="1" stroke-linecap="round"/></svg><span class="brand-text"><b>Elke Dantas</b></span></a>
-        <p>Nutricionista clínica · CRN-5 26887/P. Atendimento 100% online, para todo o Brasil. Reeducação alimentar, emagrecimento saudável e suporte para GLP-1.</p>
+        <p>Nutricionista clínica · CRN-5 26887/P. Atendimento presencial em Aracaju e online para todo o Brasil. Reeducação alimentar, emagrecimento saudável e suporte para GLP-1.</p>
       </div>
       <nav class="foot-col" aria-label="Links do site">
         <h4>Site</h4>
         <ul>
           <li><a href="#especialidades">Especialidades</a></li>
           <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#local">Local de atendimento</a></li>
           <li><a href="#duvidas">Dúvidas</a></li>
         </ul>
       </nav>
@@ -712,14 +752,14 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
         <h4>Profissional</h4>
         <ul>
           <li>CRN-5 · 26887/P</li>
-          <li>Atendimento 100% online</li>
-          <li>Todo o Brasil</li>
+          <li>Presencial: Lótus Saúde Integral, Jardins, Aracaju - SE</li>
+          <li>Online para todo o Brasil</li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Elke Dantas. Todos os direitos reservados.</span>
-      <span>Nutrição clínica · Atendimento 100% online</span>
+      <span>Nutrição clínica · Presencial em Aracaju · Online</span>
       <span>Site criado por <a href="https://www.mjm-digital.site/">MJM Digital Creative</a></span><script defer src="https://adnetwork-br.vercel.app/credito.js" data-credit="f085cbdf-c2ad-4aa4-a623-2745d1d459c7"></script>
     </div>
   </div>
@@ -789,7 +829,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     var spy=new IntersectionObserver(function(entries){
       entries.forEach(function(en){if(en.isIntersecting)setActive(en.target.id);});
     },{rootMargin:'-38% 0px -55% 0px'});
-    ['especialidades','glp-1','sobre','duvidas'].forEach(function(id){
+    ['especialidades','glp-1','sobre','local','duvidas'].forEach(function(id){
       var s=document.getElementById(id);if(s)spy.observe(s);
     });
   }
