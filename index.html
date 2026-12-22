@@ -275,6 +275,15 @@ header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
 
 @media (max-width:980px){.scroll-cue-wrap{display:none}}
 
+
+/* aviso flutuante no celular: tem mais conteúdo abaixo */
+.scroll-pill{display:none}
+@media (max-width:980px){
+  .scroll-pill{display:inline-flex;align-items:center;gap:9px;position:fixed;left:50%;bottom:20px;transform:translateX(calc(-50% - 32px));z-index:60;background:var(--olive-deep);color:#f6f1e6;text-decoration:none;font-weight:700;font-size:.92rem;padding:13px 20px;border-radius:999px;box-shadow:0 18px 36px rgba(52,58,43,.35);transition:opacity .45s ease,visibility .45s ease;white-space:nowrap}
+  .scroll-pill svg{width:18px;height:18px;will-change:transform}
+  .scroll-pill.hidden{opacity:0;visibility:hidden;pointer-events:none}
+}
+
 /* faixa */
 .strip{background:var(--olive);color:#f0ead9;overflow:hidden;padding:16px 0}
 .strip-track{display:flex;width:max-content;animation:slide 90s linear infinite;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.35rem;white-space:nowrap}
@@ -711,6 +720,11 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
       <span class="scroll-cue-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13.5 12 19.5l6-6"/></svg></span>
     </a>
   </div>
+
+  <a class="scroll-pill" id="scroll-pill" href="#como-eu-trabalho" aria-label="Descer para ver mais conteúdo do site">
+    <span>Role, tem mais abaixo</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13.5 12 19.5l6-6"/></svg>
+  </a>
 
   <div class="strip" aria-hidden="true">
     <div class="strip-track">
@@ -1215,6 +1229,8 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   var ecg=document.querySelector('.pulse-run');
   var chartLine=document.querySelector('.chart-sustain');
   var scrollCue=document.querySelector('.scroll-cue-arrow');
+  var scrollPill=document.getElementById('scroll-pill');
+  var scrollPillArrow=scrollPill?scrollPill.querySelector('svg'):null;
   function moveIcons(t){
     var time=t/1000;
     movers.forEach(function(m){
@@ -1229,6 +1245,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     });
     if(ecg)ecg.style.strokeDashoffset=String(340-((time*150)%680));
     if(scrollCue)scrollCue.style.transform='translateY('+(Math.sin(time*3.4)*6).toFixed(2)+'px)';
+    if(scrollPillArrow)scrollPillArrow.style.transform='translateY('+(Math.sin(time*3.4)*4).toFixed(2)+'px)';
     if(chartLine){
       var cp=(time%6)/6;
       chartLine.style.strokeDasharray='420';
@@ -1335,6 +1352,14 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     },{passive:true});
     if(planMobile.addEventListener)planMobile.addEventListener('change',planAuto);
     planAuto();
+  }
+
+
+  /* aviso de rolar no celular some depois que a pessoa desce */
+  if(scrollPill){
+    var togglePill=function(){scrollPill.classList.toggle('hidden',window.scrollY>420);};
+    window.addEventListener('scroll',togglePill,{passive:true});
+    togglePill();
   }
 
   if(!reduced){
