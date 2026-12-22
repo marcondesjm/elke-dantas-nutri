@@ -869,6 +869,11 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   window.addEventListener('scroll',toggleToTop,{passive:true});
   window.addEventListener('resize',toggleToTop);
   toggleToTop();
+  toTop.addEventListener('click',function(e){
+    e.preventDefault();
+    window.scrollTo({top:0,left:0,behavior:reduced?'auto':'smooth'});
+    if(window.history&&window.history.replaceState)window.history.replaceState(null,'',window.location.pathname+window.location.search);
+  });
 
   if(!reduced){
     var pxEls=Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
