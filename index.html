@@ -175,6 +175,31 @@ header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
 @media (max-width:980px){.sustain-grid{grid-template-columns:1fr;gap:40px}}
 @media (max-width:620px){.sustain{padding-top:64px}.chart-card{padding:22px 18px 18px}}
 
+
+/* carrossel das especialidades: os 10 passando na tela */
+.spec-carousel{margin-top:44px}
+.spec-viewport{overflow:hidden;border-radius:26px;box-shadow:0 28px 56px rgba(52,58,43,.16)}
+.spec-track{display:flex;transition:transform .75s var(--ease)}
+.spec-slide-item{min-width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center;background:var(--offwhite);border:1px solid var(--line);padding:48px 52px}
+.spec-slide-item.featured{background:var(--olive-deep);color:#ece7d6}
+.spec-visual{display:flex;flex-direction:column;align-items:center;gap:18px}
+.spec-visual .big-num{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:5.2rem;line-height:1;color:var(--terra)}
+.spec-slide-item.featured .big-num{color:var(--peach)}
+.spec-visual .h-icon{position:static;width:58px;height:58px;color:var(--olive)}
+.spec-slide-item.featured .h-icon{color:var(--peach)}
+.spec-slide-item h3{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px}
+.spec-slide-item.featured h3{color:#f6f1e6}
+.spec-slide-item p{margin:0;color:var(--muted);font-size:1.08rem;max-width:38em}
+.spec-slide-item.featured p{color:#d9dcc8}
+.spec-slide-item .btn{margin-top:24px}
+.spec-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.spec-arrow{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--offwhite);color:var(--olive-deep);font-size:1.25rem;cursor:pointer;display:grid;place-items:center;transition:background-color .3s ease,color .3s ease,transform .3s var(--ease)}
+.spec-arrow:hover,.spec-arrow:focus-visible{background:var(--terra);color:#fff;transform:scale(1.06)}
+.spec-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.spec-num{min-width:44px;min-height:44px;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.02rem;cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.spec-num:hover,.spec-num:focus-visible{border-color:var(--terra);color:var(--terra-deep)}
+.spec-num.active{background:var(--olive);border-color:var(--olive);color:#f6f1e6}
+@media (max-width:820px){.spec-slide-item{grid-template-columns:1fr;gap:20px;padding:34px 26px}.spec-visual{flex-direction:row;justify-content:space-between}.spec-visual .big-num{font-size:3.6rem}.spec-visual .h-icon{width:48px;height:48px}}
 /* faixa */
 .strip{background:var(--olive);color:#f0ead9;overflow:hidden;padding:16px 0}
 .strip-track{display:flex;width:max-content;animation:slide 90s linear infinite;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.35rem;white-space:nowrap}
@@ -665,67 +690,95 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
         <h2>Cuidado clínico <em>para o seu momento</em>.</h2>
         <svg class="pulse-line" viewBox="0 0 250 34" aria-hidden="true"><path class="pulse-base" d="M2 17h58l12-11 16 22 13-17 8 6h52l12-11 16 22 13-17 8 6h38"/><path class="pulse-run" d="M2 17h58l12-11 16 22 13-17 8 6h52l12-11 16 22 13-17 8 6h38"/></svg>
       </div>
-      <div class="grid">
-        <div class="cell">
-          <span class="num" aria-hidden="true">01</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.8 13.6a4.6 4.6 0 1 1 6.5-6.4l.7.7.7-.7a4.6 4.6 0 1 1 6.5 6.4Z"/><path d="M12 8.2v5.6M9.2 11h5.6"/></svg></span>
-          <h3>Emagrecimento</h3>
-          <p>Estratégia individual com base nos seus exames, sem dieta extrema.</p>
+      <div class="spec-carousel reveal" id="spec-carousel">
+        <div class="spec-viewport">
+          <div class="spec-track" id="spec-track">
+          <article class="spec-slide-item" aria-label="01 de 10: Emagrecimento">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">01</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.8 13.6a4.6 4.6 0 1 1 6.5-6.4l.7.7.7-.7a4.6 4.6 0 1 1 6.5 6.4Z"/><path d="M12 8.2v5.6M9.2 11h5.6"/></svg></span></div>
+            <div>
+              <h3>Emagrecimento</h3>
+              <p>Estratégia individual com base nos seus exames, sem dieta extrema. O plano respeita sua rotina e busca um resultado que você consiga manter, sem efeito sanfona.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20emagrecimento.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="02 de 10: Sobrepeso e obesidade">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">02</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16.5" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1.2"/><path d="M9.2 12h5.6M9.2 15.8h3.8"/></svg></span></div>
+            <div>
+              <h3>Sobrepeso e obesidade</h3>
+              <p>Cuidado contínuo e sem culpa, com metas possíveis para a sua rotina. A gente avança passo a passo, cuidando da saúde como um todo, não só do número na balança.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20sobrepeso%20e%20obesidade.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="03 de 10: Ganho de massa muscular">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">03</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8.6" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 7.2l5.6 5.6"/></svg></span></div>
+            <div>
+              <h3>Ganho de massa muscular</h3>
+              <p>Nutrição alinhada ao seu treino, para hipertrofia e definição. Proteína, energia e horários ajustados para o músculo responder sem excesso de gordura.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20ganho%20de%20massa%20muscular.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="04 de 10: Compulsão alimentar">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">04</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.8 13.6a4.6 4.6 0 1 1 6.5-6.4l.7.7.7-.7a4.6 4.6 0 1 1 6.5 6.4Z"/><path d="M12 8.2v5.6M9.2 11h5.6"/></svg></span></div>
+            <div>
+              <h3>Compulsão alimentar</h3>
+              <p>Gatilhos e comer emocional, com acolhimento e terapia quando indicado. Sem julgamento: entender o que dispara a compulsão é o primeiro passo para retomar o controle.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20compuls%C3%A3o%20alimentar.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="05 de 10: Resistência à insulina">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">05</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c2.9 4 5.8 7.3 5.8 10.6a5.8 5.8 0 1 1-11.6 0C6.2 10.5 9.1 7.2 12 3.2Z"/><path d="M12 10.8v5M9.5 13.3h5"/></svg></span></div>
+            <div>
+              <h3>Resistência à insulina</h3>
+              <p>Alimentação para ajudar no controle da glicose e da insulina, junto aos seus exames. Combinações e horários que evitam picos e protegem seu metabolismo.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20resist%C3%AAncia%20%C3%A0%20insulina.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="06 de 10: SOMP">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">06</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2c-3.8-2.8-4.9-7.4 0-12.4 4.9 5 3.8 9.6 0 12.4Z"/><path d="M4.6 10.8c3.9.3 6.4 2.4 7.4 5.6-3.9-.3-6.4-2.4-7.4-5.6ZM19.4 10.8c-3.9.3-6.4 2.4-7.4 5.6 3.9-.3 6.4-2.4 7.4-5.6Z"/></svg></span></div>
+            <div>
+              <h3>SOMP</h3>
+              <p>Síndrome Ovariana Metabólica Poliendócrina, antiga SOP, com foco hormonal e metabólico. Alimentação pensada para os sintomas, o peso e a saúde a longo prazo.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20somp.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="07 de 10: Climatério">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">07</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></span></div>
+            <div>
+              <h3>Climatério</h3>
+              <p>Suporte nutricional para os sintomas e as mudanças dessa fase. Cuidado com peso, ossos, sono e energia na transição para a menopausa.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20climat%C3%A9rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="08 de 10: Menopausa">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">08</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></svg></span></div>
+            <div>
+              <h3>Menopausa</h3>
+              <p>Cuidado com peso, ossos, sono e bem-estar nessa nova fase. Nutrientes e hábitos para atravessar a menopausa com mais disposição e qualidade de vida.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20menopausa.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item featured" aria-label="09 de 10: Acompanhamento para canetas de GLP-1">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">09</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14.5 4.5 5 5M16.8 2.8l4.4 4.4M18 6.5l-8.2 8.2a2.1 2.1 0 0 1-3 0l-1.3-1.3a2.1 2.1 0 0 1 0-3L13.7 2.2"/><path d="m5.5 15.5-2.7 5.2 5.2-2.7M11 8l5 5"/></svg></span></div>
+            <div>
+              <h3>Acompanhamento para canetas de GLP-1</h3>
+              <p>Para quem usa caneta emagrecedora, durante e depois da medicação. Proteína para proteger o músculo, ajuste para os sintomas e hábitos para o peso não voltar ao parar.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20acompanhamento%20para%20canetas%20de%20glp-1.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          <article class="spec-slide-item" aria-label="10 de 10: Reeducação alimentar">
+            <div class="spec-visual"><span class="big-num" aria-hidden="true">10</span><span class="h-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16.5" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1.2"/><path d="M9.2 12h5.6M9.2 15.8h3.8"/></svg></span></div>
+            <div>
+              <h3>Reeducação alimentar</h3>
+              <p>Uma relação leve com a comida, com substituições reais. Aprender a comer de verdade, sem proibição extrema e sem culpa, para a vida toda.</p>
+              <a class="btn btn-terra" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20reeduca%C3%A7%C3%A3o%20alimentar.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a>
+            </div>
+          </article>
+          </div>
         </div>
-        <div class="cell">
-          <span class="num" aria-hidden="true">02</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16.5" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1.2"/><path d="M9.2 12h5.6M9.2 15.8h3.8"/></svg></span>
-          <h3>Sobrepeso e <em>obesidade</em></h3>
-          <p>Cuidado contínuo e sem culpa, com metas possíveis para a sua rotina.</p>
-        </div>
-        <div class="cell">
-          <span class="num" aria-hidden="true">03</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8.6" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 7.2l5.6 5.6"/></svg></span>
-          <h3>Ganho de <em>massa muscular</em></h3>
-          <p>Nutrição alinhada ao seu treino, para hipertrofia e definição.</p>
-        </div>
-        <div class="cell">
-          <span class="num" aria-hidden="true">04</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.8 13.6a4.6 4.6 0 1 1 6.5-6.4l.7.7.7-.7a4.6 4.6 0 1 1 6.5 6.4Z"/><path d="M12 8.2v5.6M9.2 11h5.6"/></svg></span>
-          <h3>Compulsão <em>alimentar</em></h3>
-          <p>Gatilhos e comer emocional, com acolhimento e terapia quando indicado.</p>
-        </div>
-        <div class="cell">
-          <span class="num" aria-hidden="true">05</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c2.9 4 5.8 7.3 5.8 10.6a5.8 5.8 0 1 1-11.6 0C6.2 10.5 9.1 7.2 12 3.2Z"/><path d="M12 10.8v5M9.5 13.3h5"/></svg></span>
-          <h3>Resistência à <em>insulina</em></h3>
-          <p>Alimentação para ajudar no controle da glicose e da insulina, junto aos seus exames.</p>
-        </div>
-        <div class="cell">
-          <span class="num" aria-hidden="true">06</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2c-3.8-2.8-4.9-7.4 0-12.4 4.9 5 3.8 9.6 0 12.4Z"/><path d="M4.6 10.8c3.9.3 6.4 2.4 7.4 5.6-3.9-.3-6.4-2.4-7.4-5.6ZM19.4 10.8c-3.9.3-6.4 2.4-7.4 5.6 3.9-.3 6.4-2.4 7.4-5.6Z"/></svg></span>
-          <h3><em>SOMP</em></h3>
-          <p>Síndrome Ovariana Metabólica Poliendócrina (antiga SOP), com foco hormonal e metabólico.</p>
-        </div>
-        <div class="cell">
-          <span class="num" aria-hidden="true">07</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></span>
-          <h3><em>Climatério</em></h3>
-          <p>Suporte nutricional para os sintomas e as mudanças dessa fase.</p>
-        </div>
-        <div class="cell">
-          <span class="num" aria-hidden="true">08</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></svg></span>
-          <h3><em>Menopausa</em></h3>
-          <p>Cuidado com peso, ossos, sono e bem-estar nessa nova fase.</p>
-        </div>
-        <a class="cell featured" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke!%20Uso%20caneta%20emagrecedora%20(GLP-1)%20e%20gostaria%20de%20acompanhamento.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">
-          <span class="num" aria-hidden="true">09</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14.5 4.5 5 5M16.8 2.8l4.4 4.4M18 6.5l-8.2 8.2a2.1 2.1 0 0 1-3 0l-1.3-1.3a2.1 2.1 0 0 1 0-3L13.7 2.2"/><path d="m5.5 15.5-2.7 5.2 5.2-2.7M11 8l5 5"/></svg></span>
-          <h3>Acompanhamento para canetas de <em>GLP-1</em></h3>
-          <p>Para quem usa caneta emagrecedora, durante e depois da medicação.</p>
-          <span class="go">Falar sobre GLP-1 no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <div class="cell">
-          <span class="num" aria-hidden="true">10</span>
-          <span class="cell-heart cell-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16.5" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1.2"/><path d="M9.2 12h5.6M9.2 15.8h3.8"/></svg></span>
-          <h3>Reeducação <em>alimentar</em></h3>
-          <p>Uma relação leve com a comida, com substituições reais.</p>
+        <div class="spec-controls">
+          <button class="spec-arrow" id="spec-prev" type="button" aria-label="Atendimento anterior">←</button>
+          <div class="spec-nums" role="tablist" aria-label="Escolher atendimento"><button type="button" class="spec-num active" data-i="0" aria-label="Ver atendimento 1: Emagrecimento">01</button><button type="button" class="spec-num" data-i="1" aria-label="Ver atendimento 2: Sobrepeso e obesidade">02</button><button type="button" class="spec-num" data-i="2" aria-label="Ver atendimento 3: Ganho de massa muscular">03</button><button type="button" class="spec-num" data-i="3" aria-label="Ver atendimento 4: Compulsão alimentar">04</button><button type="button" class="spec-num" data-i="4" aria-label="Ver atendimento 5: Resistência à insulina">05</button><button type="button" class="spec-num" data-i="5" aria-label="Ver atendimento 6: SOMP">06</button><button type="button" class="spec-num" data-i="6" aria-label="Ver atendimento 7: Climatério">07</button><button type="button" class="spec-num" data-i="7" aria-label="Ver atendimento 8: Menopausa">08</button><button type="button" class="spec-num" data-i="8" aria-label="Ver atendimento 9: Acompanhamento para canetas de GLP-1">09</button><button type="button" class="spec-num" data-i="9" aria-label="Ver atendimento 10: Reeducação alimentar">10</button></div>
+          <button class="spec-arrow" id="spec-next" type="button" aria-label="Próximo atendimento">→</button>
         </div>
       </div>
     </div>
@@ -1053,6 +1106,44 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     window.requestAnimationFrame(moveIcons);
   }
   window.requestAnimationFrame(moveIcons);
+
+
+  /* carrossel das especialidades: passa sozinho, pausa no toque */
+  var specTrack=document.getElementById('spec-track');
+  var specNums=Array.prototype.slice.call(document.querySelectorAll('.spec-num'));
+  var specIndex=0;
+  var specTimer=null;
+  function showSpec(i){
+    specIndex=(i+10)%10;
+    specTrack.style.transform='translateX(-'+(specIndex*100)+'%)';
+    specNums.forEach(function(b,j){b.classList.toggle('active',j===specIndex);});
+  }
+  function specAuto(){
+    window.clearInterval(specTimer);
+    specTimer=window.setInterval(function(){showSpec(specIndex+1);},4200);
+  }
+  function specPause(){window.clearInterval(specTimer);specTimer=null;}
+  document.getElementById('spec-prev').addEventListener('click',function(){showSpec(specIndex-1);specAuto();});
+  document.getElementById('spec-next').addEventListener('click',function(){showSpec(specIndex+1);specAuto();});
+  specNums.forEach(function(b){
+    b.addEventListener('click',function(){showSpec(parseInt(b.getAttribute('data-i'),10));specAuto();});
+  });
+  var specCarousel=document.getElementById('spec-carousel');
+  specCarousel.addEventListener('mouseenter',specPause);
+  specCarousel.addEventListener('mouseleave',specAuto);
+  specCarousel.addEventListener('touchstart',specPause,{passive:true});
+  specCarousel.addEventListener('focusin',specPause);
+  var touchX=null;
+  specCarousel.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;},{passive:true});
+  specCarousel.addEventListener('touchend',function(e){
+    if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>42)showSpec(specIndex+(dx<0?1:-1));
+    touchX=null;
+    specAuto();
+  },{passive:true});
+  showSpec(0);
+  specAuto();
 
   if(!reduced){
     var pxEls=Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
