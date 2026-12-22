@@ -264,6 +264,14 @@ header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
 .plan-card .btn:hover{transform:translateY(-2px)}
 @media (max-width:620px){.btn{padding:14px 24px;font-size:.97rem}}
 
+
+/* seta para descer na capa */
+.scroll-cue-wrap{display:flex;justify-content:center;padding:2px 0 26px}
+.scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.scroll-cue-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--offwhite);color:var(--terra-deep);display:grid;place-items:center;box-shadow:0 14px 28px rgba(52,58,43,.14);will-change:transform}
+.scroll-cue-arrow svg{width:20px;height:20px}
+.scroll-cue:hover .scroll-cue-arrow,.scroll-cue:focus-visible .scroll-cue-arrow{background:var(--terra);color:#fff}
+
 /* faixa */
 .strip{background:var(--olive);color:#f0ead9;overflow:hidden;padding:16px 0}
 .strip-track{display:flex;width:max-content;animation:slide 90s linear infinite;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.35rem;white-space:nowrap}
@@ -694,6 +702,13 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
     </div>
   </div>
 
+  <div class="scroll-cue-wrap">
+    <a class="scroll-cue" href="#como-eu-trabalho" aria-label="Descer para ver mais conteúdo do site">
+      <span>Role para ver mais</span>
+      <span class="scroll-cue-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13.5 12 19.5l6-6"/></svg></span>
+    </a>
+  </div>
+
   <div class="strip" aria-hidden="true">
     <div class="strip-track">
       <span>Presencial em Aracaju <i>·</i> Online <i>·</i> Emagrecimento <i>·</i> Sobrepeso e obesidade <i>·</i> Ganho de massa muscular <i>·</i> Compulsão alimentar <i>·</i> Resistência à insulina <i>·</i> SOMP <i>·</i> Climatério <i>·</i> Menopausa <i>·</i> Canetas de GLP-1 <i>·</i> Reeducação alimentar <i>·</i></span>
@@ -704,7 +719,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   <!-- 01 ESPECIALIDADES -->
 
   <!-- ORGANISMO INTERLIGADO -->
-  <section class="organism" aria-label="Como a Elke trabalha">
+  <section class="organism" id="como-eu-trabalho" aria-label="Como a Elke trabalha">
     <div class="wrap">
       <p class="eyebrow reveal">Como eu trabalho</p>
       <h2 class="reveal">Seu corpo funciona <em>como um todo</em>.</h2>
@@ -1196,6 +1211,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   });
   var ecg=document.querySelector('.pulse-run');
   var chartLine=document.querySelector('.chart-sustain');
+  var scrollCue=document.querySelector('.scroll-cue-arrow');
   function moveIcons(t){
     var time=t/1000;
     movers.forEach(function(m){
@@ -1209,6 +1225,7 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
       }
     });
     if(ecg)ecg.style.strokeDashoffset=String(340-((time*150)%680));
+    if(scrollCue)scrollCue.style.transform='translateY('+(Math.sin(time*3.4)*6).toFixed(2)+'px)';
     if(chartLine){
       var cp=(time%6)/6;
       chartLine.style.strokeDasharray='420';
