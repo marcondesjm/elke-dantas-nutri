@@ -236,6 +236,18 @@ header.open .mobile-menu a:nth-child(5){animation-delay:.29s}
 .hero h1 .h1-online{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--terra);font-size:.82em;line-height:1.05;margin-top:.06em}
 .hero h1 .h1-where{display:block;font-family:"Albert Sans",system-ui,sans-serif;font-weight:700;font-size:.34em;line-height:1.35;letter-spacing:.02em;color:var(--olive-deep);margin-top:.55em}
 
+
+.plans-dots{display:none}
+@media (max-width:980px){
+  .plans-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;max-width:none;margin-left:-24px;margin-right:-24px;padding:6px 24px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plans-grid::-webkit-scrollbar{display:none}
+  .plan-card{flex:0 0 86%;scroll-snap-align:center}
+  .plans-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .plans-dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+  .plans-dot i{display:block;width:10px;height:10px;border-radius:50%;background:var(--line);transition:background-color .3s ease,transform .3s ease}
+  .plans-dot.active i{background:var(--terra);transform:scale(1.35)}
+}
+
 /* faixa */
 .strip{background:var(--olive);color:#f0ead9;overflow:hidden;padding:16px 0}
 .strip-track{display:flex;width:max-content;animation:slide 90s linear infinite;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.35rem;white-space:nowrap}
@@ -923,6 +935,11 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
           <a class="btn btn-olive" href="https://wa.me/5579998331323?text=Ol%C3%A1%2C%20Elke%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20os%20valores%20do%20acompanhamento%20semestral.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Pedir valores no WhatsApp</a>
         </article>
       </div>
+      <div class="plans-dots" aria-label="Escolher plano">
+        <button class="plans-dot active" type="button" data-i="0" aria-label="Ver consulta avulsa"><i></i></button>
+        <button class="plans-dot" type="button" data-i="1" aria-label="Ver acompanhamento trimestral"><i></i></button>
+        <button class="plans-dot" type="button" data-i="2" aria-label="Ver acompanhamento semestral"><i></i></button>
+      </div>
       <p class="plans-note reveal">Valores e formas de pagamento pelo WhatsApp. Presencial em Aracaju ou online, onde você estiver.</p>
     </div>
   </section>
@@ -1242,6 +1259,48 @@ html.js-anim .comp-row.in>div.good{animation-name:rowInR}
   },{passive:true});
   showSpec(0);
   specAuto();
+
+
+  /* planos no celular: passam sozinhos, um por vez */
+  var plansGrid=document.querySelector('.plans-grid');
+  var planCards=Array.prototype.slice.call(document.querySelectorAll('.plan-card'));
+  var planDots=Array.prototype.slice.call(document.querySelectorAll('.plans-dot'));
+  var planIndex=0;
+  var planTimer=null;
+  var planMobile=window.matchMedia('(max-width:980px)');
+  function showPlan(i){
+    planIndex=(i+planCards.length)%planCards.length;
+    if(planMobile.matches&&plansGrid){
+      plansGrid.scrollTo({left:planCards[planIndex].offsetLeft-24,behavior:'smooth'});
+    }
+    planDots.forEach(function(d,j){d.classList.toggle('active',j===planIndex);});
+  }
+  function planAuto(){
+    window.clearInterval(planTimer);
+    if(planMobile.matches){
+      planTimer=window.setInterval(function(){showPlan(planIndex+1);},4200);
+    }
+  }
+  if(plansGrid){
+    planDots.forEach(function(d){
+      d.addEventListener('click',function(){showPlan(parseInt(d.getAttribute('data-i'),10));planAuto();});
+    });
+    plansGrid.addEventListener('touchstart',function(){window.clearInterval(planTimer);},{passive:true});
+    plansGrid.addEventListener('touchend',function(){window.setTimeout(planAuto,2500);},{passive:true});
+    plansGrid.addEventListener('scroll',function(){
+      if(!planMobile.matches)return;
+      var center=plansGrid.scrollLeft+plansGrid.clientWidth/2;
+      var best=0,bestDist=1e9;
+      planCards.forEach(function(c,j){
+        var dist=Math.abs((c.offsetLeft+c.offsetWidth/2)-center);
+        if(dist<bestDist){bestDist=dist;best=j;}
+      });
+      planIndex=best;
+      planDots.forEach(function(d,j){d.classList.toggle('active',j===best);});
+    },{passive:true});
+    if(planMobile.addEventListener)planMobile.addEventListener('change',planAuto);
+    planAuto();
+  }
 
   if(!reduced){
     var pxEls=Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
